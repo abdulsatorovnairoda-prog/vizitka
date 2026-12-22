@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tj">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Tajikistan - Портали сайёҳӣ ва меҳмонхонаҳо</title>
+    <!-- FontAwesome барои иконкаҳо -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --primary-color: #059669;
+            --primary-hover: #047857;
+            --accent-color: #d97706;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --primary-color: #10b981;
+            --primary-hover: #059669;
+            --accent-color: #f59e0b;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        select, button.control-btn {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Баннер */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .search-box {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            gap: 1rem;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-box input, .search-box select {
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Секцияҳо */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Видео ва Галерея 360 */
+        .media-section {
+            background-color: var(--card-bg);
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Харитаи интерактивӣ */
+        .map-mock {
+            background: linear-gradient(135deg, #0f172a, #334155);
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .map-pin {
+            position: absolute;
+            cursor: pointer;
+            animation: bounce 1.5s infinite;
+            color: var(--accent-color);
+            font-size: 2rem;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- Шапка -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-mountain-sun"></i> Discover TJ
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#regions" data-translate="nav-regions">Вилоятҳо</a></li>
+                <li><a href="#hotels" data-translate="nav-hotels">Меҳмонхонаҳо</a></li>
+                <li><a href="#tours" data-translate="nav-tours">Масирҳо</a></li>
+                <li><a href="#media" data-translate="nav-media">Видео & 360°</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <select id="langSwitch" onchange="changeLanguage(this.value)">
+                <option value="tj">Тоҷикӣ</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+            <button class="control-btn" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+        </div>
+    </header>
+
+    <!-- Баннер ва Ҷустуҷӯ -->
+    <section class="hero">
+        <h1 data-translate="hero-title">Тоҷикистонро кашф кунед</h1>
+        <p data-translate="hero-subtitle">Зеботарин гӯшаҳои кӯҳистон, меҳмонхонаҳои беҳтарин ва роҳнамоии сайёҳӣ</p>
+        <div class="search-box">
+            <select>
+                <option data-translate="select-region">Ҳамаи минтақаҳо</option>
+                <option>ВМКБ (Помир)</option>
+                <option>Вилояти Суғд</option>
+                <option>Вилояти Хатлон</option>
+                <option>НТҶ (Ҳисор ва Рашт)</option>
+            </select>
+            <input type="date" placeholder="Санаи воридшавӣ">
+            <button class="btn-primary" data-translate="search-btn">Ҷустуҷӯ</button>
+        </div>
+    </section>
+
+    <!-- Вилоятҳои Тоҷикистон -->
+    <div class="container" id="regions">
+        <h2 class="section-title" data-translate="sec-regions">Вилоятҳои Тоҷикистон ва Ҷойҳои Таърихӣ</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Помир">
+                <div class="card-content">
+                    <h3>Варзоб ва Кӯҳҳои Помир</h3>
+                    <p>Кӯҳҳои баландтарин, кӯли зебои Сарез, чашмаҳои шифобахш ва табиати беназир.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80" alt="Суғд">
+                <div class="card-content">
+                    <h3>Вилояти Суғд (Хуҷанд, Панҷакент)</h3>
+                    <p>Шаҳрҳои бостонӣ, Қалъаи Хулбук ва Истаравшан бо меъмории асримиёнагӣ.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80" alt="Хатлон">
+                <div class="card-content">
+                    <h3>Вилояти Хатлон (Кӯлоб, Бохтар)</h3>
+                    <p>Ёдгориҳои таърихии Бознокии қадим, мақбараи Мир Саид Ҳамадонӣ ва боғҳо.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Меҳмонхонаҳо ва Бронкунӣ -->
+    <div class="container" id="hotels">
+        <h2 class="section-title" data-translate="sec-hotels">Меҳмонхонаҳои беҳтарини бронкунӣ</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Hotel">
+                <div class="card-content">
+                    <h3>Hyatt Regency Dushanbe</h3>
+                    <p>Ҷойгир дар маркази пойтахт бо манзараи зебо ва ҳавзи шиноварӣ.</p>
+                    <p style="margin-top: 10px; font-weight: bold; color: var(--primary-color);">$120 / шаб</p>
+                    <button class="btn-primary" style="width: 100%; margin-top: 15px;" data-translate="book-btn">Брон кардан</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80" alt="Hotel">
+                <div class="card-content">
+                    <h3>Serena Hotel Khorog</h3>
+                    <p>Осоишгоҳи бароҳат дар қалби кӯҳҳои Помир бо хизматрасонии олӣ.</p>
+                    <p style="margin-top: 10px; font-weight: bold; color: var(--primary-color);">$95 / шаб</p>
+                    <button class="btn-primary" style="width: 100%; margin-top: 15px;" data-translate="book-btn">Брон кардан</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80" alt="Hotel">
+                <div class="card-content">
+                    <h3>Khujand Grand Hotel</h3>
+                    <p>Дар наздикии дарбори Сирдарё ва бозори таърихии Панҷшанбе.</p>
+                    <p style="margin-top: 10px; font-weight: bold; color: var(--primary-color);">$80 / шаб</p>
+                    <button class="btn-primary" style="width: 100%; margin-top: 15px;" data-translate="book-btn">Брон кардан</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Видео ва 360 Галерея -->
+    <div class="media-section" id="media">
+        <div class="container">
+            <h2 class="section-title" data-translate="sec-media">Намоиши Видеоӣ ва Сайри 360°</h2>
+            <div class="grid">
+                <div>
+                    <h3 style="margin-bottom: 1rem;">Видеои муаррифии Тоҷикистон</h3>
+                    <div class="video-container">
+                        <!-- Намунаи видеои сайёҳӣ -->
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 1rem;">Галлереяи Аксҳои 360° (Паннорама)</h3>
+                    <div style="background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80') center/cover; height: 315px; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative;">
+                        <span style="background: rgba(0,0,0,0.7); color: white; padding: 10px 20px; border-radius: 20px;"><i class="fa-solid fa-vr-cardboard"></i> Барои дидани 360° пахш кунед</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Харитаи интерактивӣ ва Масири сафар -->
+    <div class="container" id="tours">
+        <h2 class="section-title" data-translate="sec-map">Харитаи интерактивӣ ва Масири сафар</h2>
+        <div class="map-mock">
+            <h3>Харитаи сайёҳии Тоҷикистон (Масири Памир - М-41)</h3>
+            <p>Дар ин ҷо нуқтаҳои асосии сафар, постҳои сайёҳӣ ва хатсайрҳои пиёдагард нишон дода шудаанд.</p>
+            <div class="map-pin" style="top: 60%; left: 40%;" title="Душанбе"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="map-pin" style="top: 30%; left: 70%;" title="Хуҷанд"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="map-pin" style="top: 75%; left: 80%;" title="Хоруғ"><i class="fa-solid fa-location-dot"></i></div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>© 2026 Discover Tajikistan. Ҳамоҳангсозии сайёҳӣ ва меҳмонхонаҳо. Ҳамаи ҳуқуқҳо ҳифз шудаанд.</p>
+    </footer>
+
+    <!-- Скриптҳо барои ивазкунии забон ва реҷаи рӯзона/шабона -->
+    <script>
+        // Ивазкунии реҷаи Рӯзона ва Шабона (Light/Dark Mode)
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            if (body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fa-solid fa-sun';
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.className = 'fa-solid fa-moon';
+            }
+        }
+
+        // Луғати оддӣ барои ивазкунии се забон (Тоҷикӣ, Русский, English)
+        const translations = {
+            tj: {
+                "nav-regions": "Вилоятҳо",
+                "nav-hotels": "Меҳмонхонаҳо",
+                "nav-tours": "Масирҳо",
+                "nav-media": "Видео & 360°",
+                "hero-title": "Тоҷикистонро кашф кунед",
+                "hero-subtitle": "Зеботарин гӯшаҳои кӯҳистон, меҳмонхонаҳои беҳтарин ва роҳнамоии сайёҳӣ",
+                "select-region": "Ҳамаи минтақаҳо",
+                "search-btn": "Ҷустуҷӯ",
+                "sec-regions": "Вилоятҳои Тоҷикистон ва Ҷойҳои Таърихӣ",
+                "sec-hotels": "Меҳмонхонаҳои беҳтарини бронкунӣ",
+                "book-btn": "Брон кардан",
+                "sec-media": "Намоиши Видеоӣ ва Сайри 360°",
+                "sec-map": "Харитаи интерактивӣ ва Масири сафар"
+            },
+            ru: {
+                "nav-regions": "Регионы",
+                "nav-hotels": "Отели",
+                "nav-tours": "Маршруты",
+                "nav-media": "Видео и 360°",
+                "hero-title": "Откройте для себя Таджикистан",
+                "hero-subtitle": "Красивейшие горные уголки, лучшие отели и туристические гиды",
+                "select-region": "Все регионы",
+                "search-btn": "Поиск",
+                "sec-regions": "Регионы Таджикистана и исторические места",
+                "sec-hotels": "Лучшие отели для бронирования",
+                "book-btn": "Забронировать",
+                "sec-media": "Видеообзор и тур 360°",
+                "sec-map": "Интерактивная карта и маршруты"
+            },
+            en: {
+                "nav-regions": "Regions",
+                "nav-hotels": "Hotels",
+                "nav-tours": "Routes",
+                "nav-media": "Video & 360°",
+                "hero-title": "Discover Tajikistan",
+                "hero-subtitle": "The most stunning mountain sights, top hotels, and travel guides",
+                "select-region": "All regions",
+                "search-btn": "Search",
+                "sec-regions": "Regions of Tajikistan & Historical Sites",
+                "sec-hotels": "Top Hotels for Booking",
+                "book-btn": "Book Now",
+                "sec-media": "Video Showcase & 360° Tour",
+                "sec-map": "Interactive Map & Travel Routes"
+            }
+        };
+
+        function changeLanguage(lang) {
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    if(el.tagName === 'OPTION') {
+                        el.textContent = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
